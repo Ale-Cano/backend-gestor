@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: nexustask_db
+    environment:
+      POSTGRES_USER: nexustask
+      POSTGRES_PASSWORD: supersecret
+      POSTGRES_DB: nexustask
+    ports:
+      - "127.0.0.1:5654:5432"   # HOST:5654 → CONTAINER:5432
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexustask -d nexustask"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dbdata:
